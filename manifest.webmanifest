@@ -1,0 +1,18 @@
+{
+  "name": "DenisseKit",
+  "short_name": "DenisseKit",
+  "description": "Juego de plataformas con preguntas: 40 niveles y muchas locuras.",
+  "lang": "es",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#7fd8ee",
+  "theme_color": "#40359b",
+  "icons": [
+    {"src": "img/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "img/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "img/icon-mask.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

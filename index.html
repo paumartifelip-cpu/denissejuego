@@ -2,11 +2,19 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>DenisseKit</title>
 <meta name="claude:search" content="Juego de plataformas con preguntas, en español. Respondes preguntas para ganar energía y la gastas en caminar y saltar por 40 niveles cada vez más altos y difíciles. Ocurre en un bosque de caricatura o en otros ocho fondos locos, con sorpresas absurdas como vacas en paracaídas. Tiene nueve personajes de dibujos, dos de ellos secretos, seis mundos y temas de preguntas para elegir y mezclar, preguntas inventadas por Claude sobre cualquier tema y un editor para escribir las tuyas con fotos. Se parece a los juegos de preguntas de clase tipo Gimkit.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;900&display=swap">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DenisseKit">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#40359b">
 <style>
+@font-face{font-family:Outfit;src:url(img/outfit.woff2) format('woff2');font-weight:100 900;font-display:swap}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
@@ -88,6 +96,11 @@ ol{padding-left:26px;margin:8px 0 16px}ol li{padding:5px 0;border-bottom:1px sol
 #recs{max-height:46vh;overflow:auto}
 @media(max-width:640px){.home2{grid-template-columns:1fr 1fr}#chars{grid-template-columns:repeat(5,1fr)}#lvs{grid-template-columns:repeat(5,1fr)}#best{display:none}#chars canvas{max-width:58px}.logo{font-size:21px}header{gap:6px;padding:7px 8px}header button{width:44px}#best{display:none}.pad{width:78px}#R{left:102px}#J{width:92px}}
 @media(max-height:560px){#chars{grid-template-columns:repeat(9,1fr)}#chars canvas{max-width:44px}.panel{padding:14px}label{margin:6px 0 2px}.pad{height:54px}#J{height:60px}#ask{bottom:78px;height:48px}}
+header{padding-top:calc(8px + env(safe-area-inset-top))!important;padding-left:calc(14px + env(safe-area-inset-left));padding-right:calc(14px + env(safe-area-inset-right))}
+.pad,#ask{margin-bottom:env(safe-area-inset-bottom)}
+.kb .pad{display:none}.kb #ask{bottom:16px}.kb #ask::after{content:'E';margin-left:10px;background:#fff;color:#23263f;border-radius:6px;padding:2px 9px}
+.kb #ans{counter-reset:n}.kb #ans button::before{counter-increment:n;content:counter(n);display:inline-block;margin-right:14px;background:#fff;color:#23263f;border-radius:8px;padding:0 .45em}
+.kb :focus{outline:5px solid #ffd23f;outline-offset:1px;box-shadow:0 0 0 9px #23263f}.kb #ans :focus{outline-offset:-9px;box-shadow:inset 0 0 0 4px #23263f}
 </style>
 </head>
 <body>
@@ -511,7 +524,7 @@ function finish(win){if(mode==='end')return;mode='end';cv.style.filter='';$('q')
  const ac1=s.cn>=candies.length*.6,ac2=s.bad===0,st=win?1+ac1+ac2:0;
  if(win){prog[n]={s:Math.max(st,stars(n))};save('prog',prog);if(n<NL)cfg.lv=n+1;save('cfg',cfg);[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.25),i*140))}
  pop(`<h2>${win?(n===NL?`¡${esc(cfg.name)}, has terminado los ${NL} niveles!`:`¡Nivel ${n} superado!`):`Te has quedado a ${lv.m-h} m de la cima`}</h2>${win?`<div class="row">${[1,2,3].map(k=>STAR(k<=st,54)).join('')}</div><p class="note">${st===3?'¡Las tres estrellas! Has llegado, has recogido las bellotas y no has fallado ninguna pregunta.':`Para ganar más estrellas: ${[!ac1&&'recoge el 60 % de las bellotas',!ac2&&'no falles ninguna pregunta'].filter(Boolean).join(' y ')}.`}</p>`:''}<div class="big"><div><b>${h} m</b>altura máxima</div><div><b>${s.ok}/${all}</b>aciertos</div><div><b>${s.cn}/${candies.length}</b>bellotas</div></div><p>Tiempo: ${mmss(s.used)}</p><div class="row">${win&&n<NL?`<button class="green" id="again">Nivel ${n+1} (${LV(n+1).m} m)</button><button class="purple" id="rep">Repetir</button>`:'<button class="green" id="again">Jugar otra vez</button>'}<button id="toh">Volver al inicio</button></div>`,{again:start,toh:home,...(win&&n<NL?{rep:()=>{cfg.lv=n;start()}}:{})});$('again').focus()}
-$('bPau').onclick=()=>{if(mode==='pause')return shut();if(mode==='end'||mode==='home')return;pause();pop('<h2>En pausa</h2><p class="note">Con teclado: flechas para moverte, espacio para saltar (dos veces en el aire para doble salto) y E para responder.</p><div class="row"><button class="green" id="go">Seguir</button><button id="toh">Salir al inicio</button></div>',{go:shut,toh:home})};
+$('bPau').onclick=()=>{if(mode==='pause')return shut();if(mode==='end'||mode==='home')return;pause();pop('<h2>En pausa</h2><p class="note">Con teclado: flechas para moverte, espacio para saltar (dos veces en el aire para doble salto) y E para responder. P para la pausa. En los menús, flechas y Enter.</p><div class="row"><button class="green" id="go">Seguir</button><button id="toh">Salir al inicio</button></div>',{go:shut,toh:home})};
 $('bEnd').onclick=()=>{if(mode==='end'||mode==='home')return;pause();pop('<h2>¿Terminar la partida?</h2><p>Se guardará la altura a la que has llegado.</p><div class="row"><button class="red" id="ye">Terminar</button><button id="go">Seguir jugando</button></div>',{ye:()=>finish(false),go:shut})};
 $('bRec').onclick=()=>{if(mode==='end')return;pause();const l=recs();pop(`<h2>Récords</h2><div id="recs">${l.length?`<ol>${l.map(r=>`<li><b>${esc(r.n)}</b>: ${r.l?`nivel ${r.l}, `:''}${r.h} m en ${mmss(r.t)}${r.win?' (cima)':''}</li>`).join('')}</ol>`:'<p>Todavía no hay ninguno. ¡Juega la primera partida!</p>'}</div><button id="go">Cerrar</button>`,{go:shut})};
 const snd=()=>{$('wave').setAttribute('d',cfg.snd?'M17 8.500a5 5 0 0 1 0 7':'m17 9 5 6m0-6-5 6');$('bSnd').setAttribute('aria-pressed',cfg.snd)};
@@ -578,9 +591,27 @@ const hold=(id,a,b)=>{const e=$(id);e.addEventListener('pointerdown',v=>{v.preve
 hold('L',()=>keys.l=1,()=>keys.l=0);hold('R',()=>keys.r=1,()=>keys.r=0);hold('J',jump,()=>{});
 $('ask').onclick=openQ;$('qx').onclick=closeQ;
 const KEY={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r'};
-addEventListener('keydown',e=>{if(mode==='ask'){if(e.code==='Escape')closeQ();const n=+e.key;if(n>0)$('ans').children[n-1]?.click();return}
- if(mode!=='play'){if(mode==='pause'&&e.code==='Escape')shut();return}
- if(KEY[e.code]){keys[KEY[e.code]]=1;e.preventDefault()}else if(['Space','ArrowUp','KeyW'].includes(e.code)){e.preventDefault();if(!e.repeat)jump()}else if(e.code==='KeyE')openQ();else if(e.code==='Escape')$('bPau').click()});
+const kbd=v=>document.body.classList.toggle('kb',v);
+addEventListener('pointerdown',e=>{if(e.pointerType==='touch')kbd(false)},true);
+// En los menús, las flechas saltan al botón más cercano en esa dirección
+function nav(box,dir){const l=[...box.querySelectorAll('button,input,select')].filter(b=>!b.disabled&&b.offsetParent),f=document.activeElement;if(!l.length)return;
+ if(!box.contains(f)){(box.querySelector('.green')||l[0]).focus();return}
+ const mid=b=>{const q=b.getBoundingClientRect();return[(q.left+q.right)/2,(q.top+q.bottom)/2]},[x,y]=mid(f),h=dir==='l'||dir==='r',sg=dir==='l'||dir==='u'?-1:1;
+ let best,bd=1e9;for(const b of l){if(b===f)continue;const[p,q]=mid(b),a=(h?p-x:q-y)*sg,o=Math.abs(h?q-y:p-x);if(a<5||(h&&o>30))continue;const d=a+o*(h?2:.4);if(d<bd){bd=d;best=b}}
+ best?.focus()}
+const ARR={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d'};
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;
+ const el=e.target,sel=el.tagName==='SELECT',txt=/^(INPUT|TEXTAREA)$/.test(el.tagName)&&el.type!=='checkbox';if(!txt)kbd(true);
+ if(mode!=='play'){const popped=!$('pop').hidden,box=mode==='ask'?$('ans'):popped?$('popin'):$('home'),d=ARR[e.code];
+  if(d){if((txt&&(d==='l'||d==='r'))||(sel&&(d==='u'||d==='d')))return;e.preventDefault();if(!e.repeat)nav(box,d);return}
+  if(txt||e.repeat)return;
+  if(mode==='ask'){if(['Escape','KeyE'].includes(e.code))closeQ();else if(+e.key>0){e.preventDefault();$('ans').children[e.key-1]?.click()}return}
+  if(mode==='pause'&&['Escape','KeyP'].includes(e.code))return shut();
+  if(e.code==='Enter'&&!box.contains(document.activeElement)){e.preventDefault();box.querySelector('.green')?.click()}return}
+ document.activeElement?.blur();
+ if(KEY[e.code]){keys[KEY[e.code]]=1;e.preventDefault()}else if(['Space','ArrowUp','KeyW'].includes(e.code)){e.preventDefault();if(!e.repeat)jump()}else if(e.repeat)return;else if(e.code==='KeyE')openQ();else if(['Escape','KeyP'].includes(e.code))$('bPau').click()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='play')$('bPau').click()});
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 addEventListener('keyup',e=>{if(KEY[e.code])keys[KEY[e.code]]=0});
 addEventListener('blur',()=>{keys.l=keys.r=0});
 new ResizeObserver(size).observe(cv);size();snd();home();requestAnimationFrame(frame);
